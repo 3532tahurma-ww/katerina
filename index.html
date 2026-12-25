@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edina bayrak atölyesi</title>
+<meta name="description" content="République populaire d'Edina için bayrak tasarım aracı: renk, şerit, yıldız ve sembol ekle, PNG veya SVG indir.">
+<meta name="theme-color" content="#5B227E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Edina bayrak atölyesi <span lang="fr">République populaire d’Edina</span></h1>
+  <div class="tools">
+    <button type="button" id="undo">Geri al</button>
+    <button type="button" id="redo">Yinele</button>
+    <button type="button" id="export" class="main">İndir</button>
+  </div>
+</header>
+<main>
+  <section class="sky" aria-label="Bayrak önizlemesi"><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></section>
+  <aside>
+    <div role="tablist" aria-label="Araçlar">
+      <button type="button" role="tab" id="tab-templates" data-tab="templates" aria-controls="panel">Şablonlar</button>
+      <button type="button" role="tab" id="tab-add" data-tab="add" aria-controls="panel">Ekle</button>
+      <button type="button" role="tab" id="tab-layers" data-tab="layers" aria-controls="panel">Düzenle</button>
+      <button type="button" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel">Kayıtlı</button>
+    </div>
+    <div id="panel" role="tabpanel"></div>
+  </aside>
+</main>
+<dialog id="exportBox" aria-labelledby="exportTitle">
+  <h2 id="exportTitle">Bayrağı indir</h2>
+  <div class="field row"><label for="pngSize">PNG genişliği</label>
+    <select id="pngSize"><option value="1500">1500 px</option><option value="3000" selected>3000 px</option><option value="6000">6000 px</option></select></div>
+  <button type="button" id="png" class="main">PNG indir</button>
+  <button type="button" id="svg">SVG indir (vektör)</button>
+  <hr>
+  <button type="button" id="json">Tasarım dosyasını indir (JSON)</button>
+  <button type="button" id="openJson">Tasarım dosyası aç</button>
+  <form method="dialog"><button class="quiet">Kapat</button></form>
+</dialog>
+<input type="file" id="imageFile" accept="image/*" hidden>
+<input type="file" id="jsonFile" accept=".json,application/json" hidden>
+<div id="toast" role="status"></div>
+<script src="emblem.js"></script>
+<script src="shapes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
