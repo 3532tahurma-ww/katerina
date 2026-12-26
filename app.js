@@ -2,7 +2,19 @@ const PURPLE = '#5B227E', WHITE = '#FFFFFF', GOLD = '#F4B82E', RED = '#C8202F', 
   GREEN = '#1F7A4D', BLUE = '#1F4E9E', SKY = '#7FB8DC', DEEP = '#3D1458', LILAC = '#B79AD0';
 const PALETTE = [PURPLE, DEEP, LILAC, WHITE, GOLD, RED, GREEN, BLUE, SKY, INK];
 const H = 1000;
-const RATIOS = { '2:3': 1.5, '1:2': 2, '3:5': 5 / 3, '5:8': 1.6, '10:19': 1.9, '1:1': 1 };
+const RATIOS = { '2:3': 1.5, '1:2': 2, '3:5': 5 / 3, '5:8': 1.6, '10:19': 1.9, '1:1': 1, iphone: 1320 / 2868 };
+// Export sizes are [width, height, label]; the first one is the default.
+const FORMATS = {
+  flag: { ratio: '2:3', title: 'Bayrağı indir', file: 'edina-bayrak' },
+  square: { ratio: '1:1', title: 'Kare görseli indir', file: 'edina-kare',
+    sizes: [[2048, 2048, '2048 × 2048'], [1080, 1080, '1080 × 1080'], [4096, 4096, '4096 × 4096']] },
+  iphone: { ratio: 'iphone', title: 'Duvar kâğıdını indir', file: 'edina-iphone', sizes: [
+    [1320, 2868, '16 / 17 Pro Max'], [1206, 2622, '16 Pro, 17, 17 Pro'], [1260, 2736, 'Air'],
+    [1290, 2796, '14 / 15 Pro Max, 15 / 16 Plus'], [1179, 2556, '14 Pro, 15, 15 Pro, 16'],
+    [1284, 2778, '12 / 13 Pro Max, 14 Plus'], [1170, 2532, '12, 13, 14'], [1242, 2688, 'XS Max, 11 Pro Max'],
+    [1125, 2436, 'X, XS, 11 Pro'], [828, 1792, 'XR, 11'], [750, 1334, 'SE (2. ve 3. nesil)']] }
+};
+const formatOf = s => ({ '1:1': 'square', iphone: 'iphone' })[s.ratio] || 'flag';
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -162,7 +174,28 @@ const TEMPLATES = [
     sym('ring', 68, 50, 50, GOLD), sym('emblem', 36, 50, 50, WHITE)])],
   ['Gönder kuşağı', make(WHITE, [['stripes', { count: 3, colors: [GREEN, WHITE, RED] }],
     ['band', { dir: 'v', pos: 17, width: 51, color: PURPLE }], sym('emblem', 38, 17, 42, WHITE),
-    sym('star', 9, 17, 78, GOLD, { count: 3, arr: 'row', gap: 12 })])]
+    sym('star', 9, 17, 78, GOLD, { count: 3, arr: 'row', gap: 12 })])],
+
+  ['Altın yıldız', make(PURPLE, [sym('emblem', 56, 50, 56, GOLD), sym('star', 13, 50, 17, GOLD)], '1:1')],
+  ['Mühür', make(WHITE, [sym('disc', 88, 50, 50, PURPLE, { stroke: 3, strokeColor: GOLD }), sym('emblem', 54, 50, 50, WHITE)], '1:1')],
+  ['Takımyıldız', make(PURPLE, [sym('emblem', 42, 50, 50, WHITE), sym('star', 9, 50, 50, GOLD, { count: 12, arr: 'ring', radius: 38 })], '1:1')],
+  ['Şafak', make(PURPLE, [['rays', { count: 12, color: DEEP }], sym('disc', 66, 50, 50, GOLD), sym('emblem', 42, 50, 50, PURPLE)], '1:1')],
+  ['Çelenk', make(PURPLE, [['border', { width: 4, color: GOLD }], sym('laurel', 76, 50, 52, GOLD),
+    sym('emblem', 36, 50, 51, WHITE), sym('star', 10, 50, 17, GOLD)], '1:1')],
+  ['Sanayi', make(RED, [sym('gear', 84, 50, 50, GOLD), sym('disc', 46, 50, 50, PURPLE), sym('emblem', 30, 50, 50, WHITE)], '1:1')],
+  ['Beyaz kuşak', make(PURPLE, [['band', { dir: 'h', pos: 50, width: 56, color: WHITE }], sym('emblem', 44, 50, 50, PURPLE)], '1:1')],
+
+  // Wallpapers keep the top quarter calm for the lock screen clock.
+  ['Amblem', make(PURPLE, [sym('emblem', 34, 50, 55, WHITE)], 'iphone')],
+  ['Altın yıldız', make(DEEP, [sym('emblem', 32, 50, 58, GOLD), sym('star', 6, 50, 36, GOLD)], 'iphone')],
+  ['Sade', make(PURPLE, [sym('emblem', 14, 50, 80, WHITE)], 'iphone')],
+  ['Şafak', make(PURPLE, [['rays', { count: 12, color: DEEP, y: 56 }], sym('disc', 36, 50, 56, GOLD), sym('emblem', 22, 50, 56, PURPLE)], 'iphone')],
+  ['Takımyıldız', make(PURPLE, [sym('emblem', 21, 50, 56, WHITE), sym('star', 4, 50, 56, GOLD, { count: 12, arr: 'ring', radius: 18 })], 'iphone')],
+  ['Gece nöbeti', make(INK, [sym('crescent', 36, 41.7, 56, GOLD), sym('emblem', 17, 53.3, 56, WHITE)], 'iphone')],
+  ['Çelenk', make(DEEP, [sym('laurel', 38, 50, 57, GOLD), sym('emblem', 18, 50, 56.5, WHITE), sym('star', 5, 50, 39.5, GOLD)], 'iphone')],
+  ['Kızıl kuşak', make(PURPLE, [['band', { dir: 'd1', width: 14, color: RED, edge: 1.5, edgeColor: GOLD }],
+    sym('disc', 33, 50, 50, PURPLE, { stroke: 3, strokeColor: GOLD }), sym('emblem', 21, 50, 50, WHITE)], 'iphone')],
+  ['Alacakaranlık', make(DEEP, [['stripes', { count: 4, colors: [DEEP, PURPLE, LILAC, WHITE] }], sym('emblem', 19, 50, 37.5, WHITE)], 'iphone')]
 ];
 
 const store = {
@@ -197,6 +230,49 @@ function load(flagState) {
   state = clone(flagState); sel = -1;
   draw(); renderPanel(); commit();
 }
+
+/* ---------- Formats ---------- */
+// Refits a design to another canvas: symbols shrink to the new width and stay with the shapes they sit on.
+function adapt(src, ratio) {
+  const s = clone(src), from = H * RATIOS[src.ratio], W = H * RATIOS[ratio];
+  const items = s.layers.filter(l => TYPES[l.type].movable), has = (type, test = () => true) => s.layers.some(l => l.type === type && test(l));
+  const anchored = has('canton') || has('triangle') || has('cross') || has('half') ||
+    has('band', l => l.dir !== 'h') || has('stripes', l => l.dir === 'v');
+  const rows = has('band', l => l.dir === 'h') || has('stripes', l => l.dir === 'h');
+  let k = Math.min(1, W / from);
+  if (!anchored && items.length) {
+    const lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+    for (const l of items) [l.x / 100 * from, l.y * 10].forEach((c, i) => {
+      const half = extent(l)[i];
+      lo[i] = Math.min(lo[i], c - half); hi[i] = Math.max(hi[i], c + half);
+    });
+    const mx = (lo[0] + hi[0]) / 2, my = (lo[1] + hi[1]) / 20;
+    k = Math.min(1, 0.86 * W / (hi[0] - lo[0]));
+    // Free-standing symbols move below the lock screen clock.
+    const clear = ratio === 'iphone' && !has('rays') && !has('saltire') ? Math.max(0, 27 - (my - (hi[1] - lo[1]) * k / 20)) : 0;
+    for (const l of items) {
+      l.x = 50 + (l.x / 100 * from - mx) * k / W * 100;
+      if (!rows) l.y = my + (l.y - my) * k + clear;
+    }
+  }
+  for (const l of items) for (const key of ['size', 'radius', 'gap']) l[key] *= k;
+  if (anchored) for (const l of s.layers) {
+    if (l.type === 'cross' || (l.type === 'band' && l.dir !== 'h')) { l.width *= k; l.edge *= k; }
+    if (l.type === 'triangle') l.edge *= k;
+  }
+  s.ratio = ratio;
+  return normalise(s);
+}
+let origin = null;
+function setFormat(name) {
+  if (name === formatOf(state)) return;
+  // Unedited conversions restart from the original, so switching back and forth loses nothing.
+  const src = origin && origin.result === JSON.stringify(state) ? origin.src : clone(state);
+  state = name === formatOf(src) ? clone(src) : adapt(src, FORMATS[name].ratio);
+  origin = { src, result: JSON.stringify(state) };
+  draw(); renderPanel(); commit();
+}
+for (const b of document.querySelectorAll('[data-format]')) b.onclick = () => setFormat(b.dataset.format);
 
 /* ---------- Rendering ---------- */
 const PAINT = {
@@ -280,9 +356,9 @@ function flagBody(s) {
   return `<rect width="${W}" height="${H}" fill="${s.base}"/>` +
     s.layers.map((l, i) => l.hidden ? '' : `<g data-i="${i}">${PAINT[l.type](l, W)}</g>`).join('');
 }
-function flagSvg(s, width) {
+function flagSvg(s, width, height = Math.round(width / RATIOS[s.ratio])) {
   const W = H * RATIOS[s.ratio];
-  const size = width ? ` width="${width}" height="${Math.round(width / RATIOS[s.ratio])}"` : '';
+  const size = width ? ` width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${+W.toFixed(3)} ${H}"${size}>${flagBody(s)}</svg>`;
 }
 
@@ -295,8 +371,9 @@ function extent(l) {
   return [half + l.radius * 10, half + l.radius * 10];
 }
 function draw() {
-  const W = H * RATIOS[state.ratio];
-  stage.setAttribute('viewBox', `-80 -70 ${W + 140} ${H + 140}`);
+  const W = H * RATIOS[state.ratio], format = formatOf(state);
+  for (const b of document.querySelectorAll('[data-format]')) b.setAttribute('aria-pressed', b.dataset.format === format);
+  stage.setAttribute('viewBox', `-80 -70 ${W + (format === 'flag' ? 140 : 160)} ${H + 140}`);
   const px = 1 / (stage.getScreenCTM()?.a || 1), l = state.layers[sel];
   let over = guides.map(g => g === 'x' ? `<path class="guide" d="M${W / 2} 0V${H}"/>` : `<path class="guide" d="M0 ${H / 2}H${W}"/>`).join('');
   if (l && TYPES[l.type].movable && !l.hidden) {
@@ -306,8 +383,13 @@ function draw() {
       `<rect class="box" x="${-hw}" y="${-hh}" width="${hw * 2}" height="${hh * 2}"/>` +
       `<path class="box" d="M0 ${-hh}V${-hh - 30 * px}"/>` + knob(0, -hh - 30 * px, 'rotate') + knob(hw, hh, 'scale') + '</g>';
   }
-  stage.innerHTML = `<path class="pole" d="M-22 -40V${H * 5}"/><circle class="finial" cx="-22" cy="-44" r="20"/>` +
-    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${flagBody(state)}</svg>${over}`;
+  const pole = format === 'flag' ? `<path class="pole" d="M-22 -40V${H * 5}"/><circle class="finial" cx="-22" cy="-44" r="20"/>` : '';
+  // Preview only: phone corners and lock screen clock are never exported.
+  const phone = format === 'iphone', clip = phone ? `<clipPath id="screen"><rect width="${W}" height="${H}" rx="58"/></clipPath>` : '';
+  const lock = phone ? `<g class="lock"><rect x="${W / 2 - 64}" y="14" width="128" height="37" rx="18.5"/>` +
+    `<text x="${W / 2}" y="104" font-size="26">9 Eylül Salı</text><text x="${W / 2}" y="206" font-size="112">09:41</text></g>` : '';
+  stage.innerHTML = `${pole}${clip}<g${phone ? ' clip-path="url(#screen)"' : ''}>` +
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${flagBody(state)}</svg></g>${lock}${over}`;
 }
 
 /* ---------- Canvas interaction ---------- */
@@ -468,7 +550,8 @@ function field(l, f) {
 }
 
 const PANELS = {
-  templates: () => [el('div', { className: 'grid' }, ...TEMPLATES.map(([name, s]) =>
+  templates: () => [el('div', { className: formatOf(state) === 'iphone' ? 'grid small tall' : 'grid' },
+    ...TEMPLATES.filter(([, s]) => formatOf(s) === formatOf(state)).map(([name, s]) =>
     el('button', { type: 'button', className: 'card', onclick: () => load(s) }, picture(s), name)))],
 
   add() {
@@ -496,11 +579,11 @@ const PANELS = {
     }).reverse();
     out.push(el('div', { className: 'layers' }, ...rows));
     if (!l) {
-      const id = 'f-ratio', r = el('select', { id }, ...Object.keys(RATIOS).map(k => el('option', { value: k }, k)));
+      const id = 'f-ratio', r = el('select', { id }, ...Object.keys(RATIOS).filter(k => formatOf({ ratio: k }) === 'flag').map(k => el('option', { value: k }, k)));
       r.value = state.ratio;
       r.onchange = () => { state.ratio = r.value; draw(); commit(); };
       out.push(el('h2', {}, 'Zemin'), colorField('f-base', 'Zemin rengi', state.base, c => { state.base = c; }),
-        el('div', { className: 'field row' }, el('label', { htmlFor: id }, 'Oran (en:boy)'), r));
+        formatOf(state) === 'flag' ? el('div', { className: 'field row' }, el('label', { htmlFor: id }, 'Oran (en:boy)'), r) : '');
       return out;
     }
     const act = (a, t, off) => el('button', { type: 'button', disabled: !!off, onclick: () => layerAction(a) }, t);
@@ -513,11 +596,11 @@ const PANELS = {
 
   saved() {
     const name = el('input', { type: 'text', id: 'saveName', maxLength: 60, placeholder: 'Örn. Devlet bayrağı' });
-    const form = el('form', { className: 'save' }, el('label', { htmlFor: 'saveName' }, 'Bu bayrağı kaydet'),
+    const form = el('form', { className: 'save' }, el('label', { htmlFor: 'saveName' }, 'Bu tasarımı kaydet'),
       el('div', {}, name, el('button', { className: 'main' }, 'Kaydet')));
     form.onsubmit = e => {
       e.preventDefault();
-      saved.unshift({ name: name.value.trim() || `Bayrak ${saved.length + 1}`, flag: clone(state) });
+      saved.unshift({ name: name.value.trim() || `Tasarım ${saved.length + 1}`, flag: clone(state) });
       if (!store.set('edina.saved', saved)) { saved.shift(); toast('Tarayıcı deposu dolu, kaydedilemedi.'); } else toast('Kaydedildi.');
       renderPanel();
     };
@@ -528,7 +611,7 @@ const PANELS = {
         saved.splice(i, 1); store.set('edina.saved', saved); renderPanel();
       } }, 'Sil')));
     return [form, list.length ? el('div', { className: 'grid' }, ...list)
-      : el('p', { className: 'hint' }, 'Kaydettiğin bayraklar burada durur ve yalnızca bu tarayıcıda saklanır.')];
+      : el('p', { className: 'hint' }, 'Kaydettiğin tasarımlar burada durur ve yalnızca bu tarayıcıda saklanır.')];
   }
 };
 let shown = '';
@@ -564,13 +647,22 @@ function openImage(blob) {
     img.src = url;
   });
 }
-async function exportPng(width) {
-  const img = await openImage(new Blob([flagSvg(state, width)], { type: 'image/svg+xml' }));
-  const c = el('canvas', { width, height: Math.round(width / RATIOS[state.ratio]) });
+const exportSizes = () => FORMATS[formatOf(state)].sizes ||
+  [3000, 1500, 6000].map(w => [w, Math.round(w / RATIOS[state.ratio]), `${w} px genişlik`]);
+async function exportPng([width, height]) {
+  const name = FORMATS[formatOf(state)].file + '.png';
+  const img = await openImage(new Blob([flagSvg(state, width, height)], { type: 'image/svg+xml' }));
+  const c = el('canvas', { width, height });
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   if (!blob) throw new Error('png');
-  download(blob, 'edina-bayrak.png');
+  // On iPhone and iPad the share sheet is the only way to save straight to Photos.
+  const files = [new File([blob], name, { type: 'image/png' })];
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && navigator.canShare?.({ files })) {
+    try { return await navigator.share({ files }); } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  download(blob, name);
 }
 $('imageFile').onchange = async e => {
   const file = e.target.files[0];
@@ -590,11 +682,17 @@ $('jsonFile').onchange = async e => {
   if (!file) return;
   try { load(normalise(JSON.parse(await file.text()))); $('exportBox').close(); } catch { toast('Bu dosya bir Edina bayrak tasarımı değil.'); }
 };
-$('export').onclick = () => $('exportBox').showModal();
+$('export').onclick = () => {
+  const format = formatOf(state);
+  $('exportTitle').textContent = FORMATS[format].title;
+  $('pngSizeLabel').textContent = format === 'iphone' ? 'iPhone modeli' : 'PNG boyutu';
+  $('pngSize').replaceChildren(...exportSizes().map(([, , label], i) => el('option', { value: i }, label)));
+  $('exportBox').showModal();
+};
 $('exportBox').onclick = e => { if (e.target === $('exportBox')) $('exportBox').close(); };
-$('png').onclick = () => exportPng(+$('pngSize').value).catch(() => toast('PNG oluşturulamadı; daha küçük bir boyut dene.'));
-$('svg').onclick = () => download(new Blob([flagSvg(state, 1500)], { type: 'image/svg+xml' }), 'edina-bayrak.svg');
-$('json').onclick = () => download(new Blob([JSON.stringify(state)], { type: 'application/json' }), 'edina-bayrak.json');
+$('png').onclick = () => exportPng(exportSizes()[$('pngSize').value]).catch(() => toast('PNG oluşturulamadı; daha küçük bir boyut dene.'));
+$('svg').onclick = () => download(new Blob([flagSvg(state, 1500)], { type: 'image/svg+xml' }), FORMATS[formatOf(state)].file + '.svg');
+$('json').onclick = () => download(new Blob([JSON.stringify(state)], { type: 'application/json' }), FORMATS[formatOf(state)].file + '.json');
 $('openJson').onclick = () => $('jsonFile').click();
 $('undo').onclick = () => travel(-1);
 $('redo').onclick = () => travel(1);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edina bayrak atölyesi</title>
-<meta name="description" content="République populaire d'Edina için bayrak tasarım aracı: renk, şerit, yıldız ve sembol ekle, PNG veya SVG indir.">
+<meta name="description" content="République populaire d'Edina için bayrak tasarım aracı: renk, şerit, yıldız ve sembol ekle; bayrak, kare görsel veya iPhone duvar kâğıdı olarak indir.">
 <meta name="theme-color" content="#5B227E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -21,7 +21,14 @@
   </div>
 </header>
 <main>
-  <section class="sky" aria-label="Bayrak önizlemesi"><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></section>
+  <section class="sky" aria-label="Önizleme">
+    <div class="formats" role="group" aria-label="Biçim">
+      <button type="button" data-format="flag">Bayrak</button>
+      <button type="button" data-format="square">Kare</button>
+      <button type="button" data-format="iphone">iPhone</button>
+    </div>
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+  </section>
   <aside>
     <div role="tablist" aria-label="Araçlar">
       <button type="button" role="tab" id="tab-templates" data-tab="templates" aria-controls="panel">Şablonlar</button>
@@ -34,8 +41,8 @@
 </main>
 <dialog id="exportBox" aria-labelledby="exportTitle">
   <h2 id="exportTitle">Bayrağı indir</h2>
-  <div class="field row"><label for="pngSize">PNG genişliği</label>
-    <select id="pngSize"><option value="1500">1500 px</option><option value="3000" selected>3000 px</option><option value="6000">6000 px</option></select></div>
+  <div class="field row"><label for="pngSize" id="pngSizeLabel">PNG boyutu</label>
+    <select id="pngSize"></select></div>
   <button type="button" id="png" class="main">PNG indir</button>
   <button type="button" id="svg">SVG indir (vektör)</button>
   <hr>
