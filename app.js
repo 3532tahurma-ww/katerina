@@ -2,7 +2,14 @@ const PURPLE = '#5B227E', WHITE = '#FFFFFF', GOLD = '#F4B82E', RED = '#C8202F', 
   GREEN = '#1F7A4D', BLUE = '#1F4E9E', SKY = '#7FB8DC', DEEP = '#3D1458', LILAC = '#B79AD0';
 const PALETTE = [PURPLE, DEEP, LILAC, WHITE, GOLD, RED, GREEN, BLUE, SKY, INK];
 const H = 1000;
-const RATIOS = { '2:3': 1.5, '1:2': 2, '3:5': 5 / 3, '5:8': 1.6, '10:19': 1.9, '1:1': 1, iphone: 1320 / 2868 };
+const RATIOS = { '2:3': 1.5, '1:2': 2, '3:5': 5 / 3, '5:8': 1.6, '10:19': 1.9, '1:1': 1, iphone: 1320 / 2868,
+  '16:9': 16 / 9, '16:10': 1.6, '21:9': 43 / 18, '32:9': 32 / 9 };
+const DESKTOP_SIZES = {
+  '16:9': [[1920, 1080, 'Full HD · 1920 × 1080'], [2560, 1440, 'QHD · 2560 × 1440'], [3840, 2160, '4K · 3840 × 2160'], [1366, 768, 'Dizüstü · 1366 × 768']],
+  '16:10': [[1920, 1200, '1920 × 1200'], [2560, 1600, '2560 × 1600'], [2880, 1800, '2880 × 1800'], [3840, 2400, '3840 × 2400']],
+  '21:9': [[3440, 1440, '3440 × 1440'], [2560, 1080, '2560 × 1080'], [3840, 1600, '3840 × 1600']],
+  '32:9': [[5120, 1440, '5120 × 1440'], [3840, 1080, '3840 × 1080']]
+};
 // Export sizes are [width, height, label]; the first one is the default.
 const FORMATS = {
   flag: { ratio: '2:3', title: 'Bayrağı indir', file: 'edina-bayrak' },
@@ -12,9 +19,10 @@ const FORMATS = {
     [1320, 2868, '16 / 17 Pro Max'], [1206, 2622, '16 Pro, 17, 17 Pro'], [1260, 2736, 'Air'],
     [1290, 2796, '14 / 15 Pro Max, 15 / 16 Plus'], [1179, 2556, '14 Pro, 15, 15 Pro, 16'],
     [1284, 2778, '12 / 13 Pro Max, 14 Plus'], [1170, 2532, '12, 13, 14'], [1242, 2688, 'XS Max, 11 Pro Max'],
-    [1125, 2436, 'X, XS, 11 Pro'], [828, 1792, 'XR, 11'], [750, 1334, 'SE (2. ve 3. nesil)']] }
+    [1125, 2436, 'X, XS, 11 Pro'], [828, 1792, 'XR, 11'], [750, 1334, 'SE (2. ve 3. nesil)']] },
+  desktop: { ratio: '16:9', title: 'PC duvar kâğıdını indir', file: 'edina-pc' }
 };
-const formatOf = s => ({ '1:1': 'square', iphone: 'iphone' })[s.ratio] || 'flag';
+const formatOf = s => Object.hasOwn(DESKTOP_SIZES, s.ratio) ? 'desktop' : ({ '1:1': 'square', iphone: 'iphone' })[s.ratio] || 'flag';
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -125,6 +133,7 @@ function normalise(s) {
   if (!s || typeof s !== 'object' || !Array.isArray(s.layers)) throw new Error('invalid flag');
   return {
     ratio: Object.hasOwn(RATIOS, s.ratio) ? s.ratio : '2:3',
+    style: Object.hasOwn(STYLES, s.style) ? s.style : 'flat',
     base: isColor(s.base) ? s.base : PURPLE,
     layers: s.layers.filter(l => l && Object.hasOwn(TYPES, l.type)).slice(0, 200).map(l => layer(l.type, l))
   };
@@ -195,7 +204,21 @@ const TEMPLATES = [
   ['Çelenk', make(DEEP, [sym('laurel', 38, 50, 57, GOLD), sym('emblem', 18, 50, 56.5, WHITE), sym('star', 5, 50, 39.5, GOLD)], 'iphone')],
   ['Kızıl kuşak', make(PURPLE, [['band', { dir: 'd1', width: 14, color: RED, edge: 1.5, edgeColor: GOLD }],
     sym('disc', 33, 50, 50, PURPLE, { stroke: 3, strokeColor: GOLD }), sym('emblem', 21, 50, 50, WHITE)], 'iphone')],
-  ['Alacakaranlık', make(DEEP, [['stripes', { count: 4, colors: [DEEP, PURPLE, LILAC, WHITE] }], sym('emblem', 19, 50, 37.5, WHITE)], 'iphone')]
+  ['Alacakaranlık', make(DEEP, [['stripes', { count: 4, colors: [DEEP, PURPLE, LILAC, WHITE] }], sym('emblem', 19, 50, 37.5, WHITE)], 'iphone')],
+
+  // Desktop wallpapers leave the left side free for icons and the bottom edge for the taskbar.
+  ['Amblem', make(PURPLE, [sym('emblem', 46, 50, 48, WHITE)], '16:9')],
+  ['Sade', make(DEEP, [sym('emblem', 16, 90, 80, WHITE)], '16:9')],
+  ['Altın yıldız', make(DEEP, [sym('emblem', 46, 70, 52, GOLD), sym('star', 9, 70, 18, GOLD)], '16:9')],
+  ['Şafak', make(PURPLE, [['rays', { count: 14, color: DEEP }], sym('disc', 54, 50, 50, GOLD), sym('emblem', 33, 50, 50, PURPLE)], '16:9')],
+  ['Takımyıldız', make(DEEP, [sym('emblem', 32, 50, 48, WHITE), sym('star', 7, 50, 48, GOLD, { count: 12, arr: 'ring', radius: 32 })], '16:9')],
+  ['Gece nöbeti', make(INK, [sym('crescent', 62, 68, 48, GOLD), sym('emblem', 30, 72, 48, WHITE)], '16:9')],
+  ['Çelenk', make(PURPLE, [sym('laurel', 68, 50, 50, GOLD), sym('emblem', 32, 50, 49, WHITE), sym('star', 8, 50, 18, GOLD)], '16:9')],
+  ['Kızıl kuşak', make(PURPLE, [['band', { dir: 'd1', width: 20, color: RED, edge: 2, edgeColor: GOLD }],
+    sym('disc', 52, 50, 50, PURPLE, { stroke: 3, strokeColor: GOLD }), sym('emblem', 33, 50, 50, WHITE)], '16:9')],
+  ['Sanayi', make(RED, [['half', { corner: 'br', color: PURPLE }], sym('gear', 66, 50, 48, GOLD), sym('disc', 37, 50, 48, PURPLE),
+    sym('emblem', 24, 50, 48, WHITE)], '16:9')],
+  ['Alacakaranlık', make(DEEP, [['stripes', { count: 4, colors: [DEEP, PURPLE, LILAC, WHITE] }], sym('emblem', 38, 75, 25, WHITE)], '16:9')]
 ];
 
 const store = {
@@ -264,12 +287,12 @@ function adapt(src, ratio) {
   return normalise(s);
 }
 let origin = null;
-function setFormat(name) {
+const plain = s => JSON.stringify({ ...s, style: 'flat' });function setFormat(name) {
   if (name === formatOf(state)) return;
   // Unedited conversions restart from the original, so switching back and forth loses nothing.
-  const src = origin && origin.result === JSON.stringify(state) ? origin.src : clone(state);
+  const src = origin && origin.result === plain(state) ? { ...origin.src, style: state.style } : clone(state);
   state = name === formatOf(src) ? clone(src) : adapt(src, FORMATS[name].ratio);
-  origin = { src, result: JSON.stringify(state) };
+  origin = { src, result: plain(state) };
   draw(); renderPanel(); commit();
 }
 for (const b of document.querySelectorAll('[data-format]')) b.onclick = () => setFormat(b.dataset.format);
@@ -353,8 +376,8 @@ function arrange(l, W, item) {
 }
 function flagBody(s) {
   const W = H * RATIOS[s.ratio];
-  return `<rect width="${W}" height="${H}" fill="${s.base}"/>` +
-    s.layers.map((l, i) => l.hidden ? '' : `<g data-i="${i}">${PAINT[l.type](l, W)}</g>`).join('');
+  return applyStyle(s.style, W, `<rect width="${W}" height="${H}" fill="${s.base}"/>`,
+    s.layers.flatMap((l, i) => l.hidden ? [] : [[`<g data-i="${i}">${PAINT[l.type](l, W)}</g>`, !!TYPES[l.type].movable]]));
 }
 function flagSvg(s, width, height = Math.round(width / RATIOS[s.ratio])) {
   const W = H * RATIOS[s.ratio];
@@ -384,10 +407,11 @@ function draw() {
       `<path class="box" d="M0 ${-hh}V${-hh - 30 * px}"/>` + knob(0, -hh - 30 * px, 'rotate') + knob(hw, hh, 'scale') + '</g>';
   }
   const pole = format === 'flag' ? `<path class="pole" d="M-22 -40V${H * 5}"/><circle class="finial" cx="-22" cy="-44" r="20"/>` : '';
-  // Preview only: phone corners and lock screen clock are never exported.
+  // Preview only: phone corners, lock screen clock and taskbar are never exported.
   const phone = format === 'iphone', clip = phone ? `<clipPath id="screen"><rect width="${W}" height="${H}" rx="58"/></clipPath>` : '';
   const lock = phone ? `<g class="lock"><rect x="${W / 2 - 64}" y="14" width="128" height="37" rx="18.5"/>` +
-    `<text x="${W / 2}" y="104" font-size="26">9 Eylül Salı</text><text x="${W / 2}" y="206" font-size="112">09:41</text></g>` : '';
+    `<text x="${W / 2}" y="104" font-size="26">9 Eylül Salı</text><text x="${W / 2}" y="206" font-size="112">09:41</text></g>` : format === 'desktop' ? `<g class="desk"><rect class="bar" y="956" width="${W}" height="44"/>` +
+    [-2, -1, 0, 1, 2].map(i => `<rect x="${W / 2 + i * 36 - 11}" y="967" width="22" height="22" rx="4"/>`).join('') + '</g>' : '';
   stage.innerHTML = `${pole}${clip}<g${phone ? ' clip-path="url(#screen)"' : ''}>` +
     `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${flagBody(state)}</svg></g>${lock}${over}`;
 }
@@ -552,7 +576,16 @@ function field(l, f) {
 const PANELS = {
   templates: () => [el('div', { className: formatOf(state) === 'iphone' ? 'grid small tall' : 'grid' },
     ...TEMPLATES.filter(([, s]) => formatOf(s) === formatOf(state)).map(([name, s]) =>
-    el('button', { type: 'button', className: 'card', onclick: () => load(s) }, picture(s), name)))],
+    el('button', { type: 'button', className: 'card', onclick: () => load({ ...s, style: state.style,
+      ratio: formatOf(s) === 'desktop' ? state.ratio : s.ratio }) }, picture({ ...s, style: state.style }), name)))],
+
+  style: () => [el('div', { className: formatOf(state) === 'iphone' ? 'grid small tall' : 'grid' },
+    ...Object.entries(STYLES).map(([k, s]) => {
+      const b = el('button', { type: 'button', className: 'card', onclick: () => { state.style = k; draw(); renderPanel(); commit(); } },
+        picture({ ...state, style: k }), s.name);
+      b.setAttribute('aria-pressed', state.style === k);
+      return b;
+    }))],
 
   add() {
     const samples = { stripes: {}, band: {}, triangle: {}, canton: {}, cross: {}, saltire: {}, half: {}, rays: {}, border: {} };
@@ -579,11 +612,11 @@ const PANELS = {
     }).reverse();
     out.push(el('div', { className: 'layers' }, ...rows));
     if (!l) {
-      const id = 'f-ratio', r = el('select', { id }, ...Object.keys(RATIOS).filter(k => formatOf({ ratio: k }) === 'flag').map(k => el('option', { value: k }, k)));
+      const format = formatOf(state), id = 'f-ratio', r = el('select', { id }, ...Object.keys(RATIOS).filter(k => formatOf({ ratio: k }) === format).map(k => el('option', { value: k }, k)));
       r.value = state.ratio;
       r.onchange = () => { state.ratio = r.value; draw(); commit(); };
       out.push(el('h2', {}, 'Zemin'), colorField('f-base', 'Zemin rengi', state.base, c => { state.base = c; }),
-        formatOf(state) === 'flag' ? el('div', { className: 'field row' }, el('label', { htmlFor: id }, 'Oran (en:boy)'), r) : '');
+        r.length > 1 ? el('div', { className: 'field row' }, el('label', { htmlFor: id }, format === 'desktop' ? 'Ekran oranı' : 'Oran (en:boy)'), r) : '');
       return out;
     }
     const act = (a, t, off) => el('button', { type: 'button', disabled: !!off, onclick: () => layerAction(a) }, t);
@@ -647,7 +680,7 @@ function openImage(blob) {
     img.src = url;
   });
 }
-const exportSizes = () => FORMATS[formatOf(state)].sizes ||
+const exportSizes = () => FORMATS[formatOf(state)].sizes || DESKTOP_SIZES[state.ratio] ||
   [3000, 1500, 6000].map(w => [w, Math.round(w / RATIOS[state.ratio]), `${w} px genişlik`]);
 async function exportPng([width, height]) {
   const name = FORMATS[formatOf(state)].file + '.png';
@@ -685,7 +718,7 @@ $('jsonFile').onchange = async e => {
 $('export').onclick = () => {
   const format = formatOf(state);
   $('exportTitle').textContent = FORMATS[format].title;
-  $('pngSizeLabel').textContent = format === 'iphone' ? 'iPhone modeli' : 'PNG boyutu';
+  $('pngSizeLabel').textContent = format === 'iphone' ? 'iPhone modeli' : format === 'desktop' ? 'Ekran çözünürlüğü' : 'PNG boyutu';
   $('pngSize').replaceChildren(...exportSizes().map(([, , label], i) => el('option', { value: i }, label)));
   $('exportBox').showModal();
 };

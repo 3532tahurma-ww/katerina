@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edina bayrak atölyesi</title>
-<meta name="description" content="République populaire d'Edina için bayrak tasarım aracı: renk, şerit, yıldız ve sembol ekle; bayrak, kare görsel veya iPhone duvar kâğıdı olarak indir.">
+<meta name="description" content="République populaire d'Edina için bayrak tasarım aracı: renk, şerit, yıldız ve sembol ekle; bayrak, kare görsel veya iPhone / PC duvar kâğıdı olarak indir.">
 <meta name="theme-color" content="#5B227E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -26,6 +26,7 @@
       <button type="button" data-format="flag">Bayrak</button>
       <button type="button" data-format="square">Kare</button>
       <button type="button" data-format="iphone">iPhone</button>
+      <button type="button" data-format="desktop">PC</button>
     </div>
     <svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
   </section>
@@ -33,6 +34,7 @@
     <div role="tablist" aria-label="Araçlar">
       <button type="button" role="tab" id="tab-templates" data-tab="templates" aria-controls="panel">Şablonlar</button>
       <button type="button" role="tab" id="tab-add" data-tab="add" aria-controls="panel">Ekle</button>
+      <button type="button" role="tab" id="tab-style" data-tab="style" aria-controls="panel">Stil</button>
       <button type="button" role="tab" id="tab-layers" data-tab="layers" aria-controls="panel">Düzenle</button>
       <button type="button" role="tab" id="tab-saved" data-tab="saved" aria-controls="panel">Kayıtlı</button>
     </div>
@@ -55,6 +57,7 @@
 <div id="toast" role="status"></div>
 <script src="emblem.js"></script>
 <script src="shapes.js"></script>
+<script src="styles.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Network first, cache as fallback: pushes to GitHub show up at once, and the app still opens offline.
 const PREFIX = 'edina-flags-';
-const CACHE = PREFIX + 'v1';
-const FILES = ['./', 'index.html', 'style.css', 'emblem.js', 'shapes.js', 'app.js', 'manifest.webmanifest',
+const CACHE = PREFIX + 'v2';
+const FILES = ['./', 'index.html', 'style.css', 'emblem.js', 'shapes.js', 'styles.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
